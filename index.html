@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AUREX STORE</title>
+  <link rel="stylesheet" href="womennecklace.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+/>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet"
+ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<div id="loader" class="loader-box hidden">
+  <div class="loader"></div>
+</div>
+<body>
+
+<div class="container">
+
+  <!-- الصور -->
+  <section class="gallery">
+    <img id="mainImage" src="6037299386573852169.jpg" class="main-img">
+
+    <div class="thumbs">
+      <img src="6037299386573852169.jpg". onclick="changeImage(this)">
+      <img src="6037299386573852176.jpg". onclick="changeImage(this)">
+      <img src="6037299386573852179.jpg". onclick="changeImage(this)">
+      <img src="6037299386573852180.jpg". onclick="changeImage(this)">
+    </div>
+  </section>
+
+  <!-- المعلومات -->
+  <section class="info">
+
+    <h1>سنسلة نسائية فاخرة مقاومة للصدأ</h1>
+
+    <p class="desc">
+      سنسلة أنيقة مصنوعة من مواد عالية الجودة، لا تصدأ ولا يتغير لونها،
+      مناسبة للاستعمال اليومي وتزيدك أناقة ولمسة أنثوية راقية.
+    </p>
+
+    <!-- التقييم -->
+    <div class="rating">
+      ★★★★★ <span>(4.9 / 5)</span>
+    </div>
+
+    <!-- السعر -->
+    <div class="price">
+      <span class="old">900 دج</span>
+      <span id="newPrice" class="new">700 دج</span>
+    </div>
+    <!-- النوع -->
+   <div class="type-box">
+  <span class="type-title">
+    <i data-lucide="sparkles"></i>
+    اختاري النوع
+  </span>
+
+  <div class="type-list">
+
+    <div class="type-card active"
+         onclick="selectType('heart', this)">
+      <i data-lucide="heart"></i>
+      <span>قلب</span>
+    </div>
+
+    <div class="type-card"
+         onclick="selectType('butterfly', this)">
+      <i data-lucide="bug"></i>
+      <span>فراشة</span>
+    </div>
+
+    <div class="type-card"
+         onclick="selectType('moon', this)">
+      <i data-lucide="moon"></i>
+      <span>قمر</span>
+    </div>
+
+  </div>
+</div>
+   <!-- الكمية -->
+   <div class="qty-box">
+  <span class="qty-label">
+    <i data-lucide="layers"></i>
+    الكمية
+  </span>
+
+  <div class="qty-control">
+    <button type="button" onclick="changeQty(-1)">−</button>
+    <span id="qtyValue">1</span>
+    <button type="button" onclick="changeQty(1)">+</button>
+  </div>
+</div>
+
+<input type="hidden" id="qty" value="1">
+    <!-- مزايا -->
+<div class="features">
+  <div class="feature success">
+    <i data-lucide="truck"></i>
+    <span>توصيل سريع</span>
+  </div>
+
+  <div class="feature warning">
+    <i data-lucide="wallet"></i>
+    <span>الدفع عند الاستلام</span>
+  </div>
+
+  <div class="feature info">
+    <i data-lucide="shield-check"></i>
+    <span>مقاومة للصدأ</span>
+  </div>
+</div>
+ 
+
+    <!-- الفورم -->
+   
+
+ <form id="orderForm"
+  
+  onsubmit="return handleSubmit();"
+>
+
+  <!-- حماية -->
+  <input type="hidden" name="_captcha" value="false">
+  <input type="hidden" name="_subject" value="🛒 طلب جديد - سنسلة نسائية">
+  <input type="hidden" name="_template" value="table">
+
+  <!-- بيانات مخفية -->
+  <input type="hidden" name="النوع" id="f_type">
+  <input type="hidden" name="الكمية" id="f_qty">
+  <input type="hidden" name="السعر" id="f_price">
+  <input type="hidden" name="العنوان" id="f_address">
+
+<div class="field">
+  <div class="field-header">
+    <i data-lucide="user"></i>
+    <span>الاسم الكامل</span>
+  </div>
+  <input type="text" id="name" name="الاسم" placeholder="أدخل اسمك" required>
+</div>
+
+<div class="field">
+  <div class="field-header">
+    <i data-lucide="phone"></i>
+    <span>رقم الهاتف</span>
+  </div>
+  <input type="tel" id="phone" name="الهاتف" placeholder="05xxxxxxxx" required>
+</div>
+  
+
+  <!-- الإقامة -->
+<div class="field" id="residenceBox">
+  <div class="field-header">
+    <i data-lucide="home"></i>
+    <span>الإقامة الجامعية</span>
+  </div>
+
+  <select id="residence" name="الإقامة الجامعية" required>
+    <option value="">اختر الإقامة</option>
+   <option>الإقامة الجامعية عين الباي 1</option>
+  <option>الإقامة الجامعية عين الباي 03</option>
+  <option >الإقامة الجامعية عين الباي 07</option>
+  <option>الإقامة الجامعية عين الباي 09</option>
+  <option > الإقامة الجامعية عين الباي 10</option>
+  <option >الإقامة الجامعية عين الباي 11</option>
+  <option >الإقامة الجامعية عين الباي 12</option>
+  <option>الإقامة الجامعية عين الباي 13 </option>
+   <option>الإقامة الجامعية عين الباي 17</option>
+  <option>الإقامة الجامعية عين الباي 18</option>    </select>
+  </div>
+</div>
+
+  <!-- Checkbox -->
+  <label class="check-line">
+  <input type="checkbox" id="deliveryCheck" onchange="toggleDelivery()">
+  <span></span>
+  توصيل خارج الإقامة
+</label>
+
+  <!-- الولاية / البلدية -->
+ <div id="wilayaCommune" class="hidden">
+
+  <div class="field">
+    <div class="field-header">
+      <i data-lucide="map-pin"></i>
+      <span>الولاية</span>
+    </div>
+    <select id="wilaya"></select>
+  </div>
+
+  <div class="field">
+    <div class="field-header">
+      <i data-lucide="map"></i>
+      <span>البلدية</span>
+    </div>
+    <select id="commune"></select>
+  </div>
+
+</div>
+
+</div>
+ 
+
+
+
+<canvas id="confettiCanvas"></canvas>
+  </section>
+</div>
+
+<script src="java02.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+<script>
+  (function(){
+    emailjs.init("sK3RGUurW_Yesod8e");
+  })();
+</script>
+
+
+<script src="https://unpkg.com/lucide@latest"></script>
+<script>
+  lucide.createIcons();
+</script>
+
+    </button>
+
+  </div>
+</div>
+
+
+<!-- ORDER SUMMARY MODAL -->
+<div id="orderModal" class="modal hidden">
+
+<div class="modal-box premium">
+    <!-- HEADER -->
+    <div class="modal-header">
+      <i class="fa-solid fa-circle-check success-icon"></i>
+      <h2>تم تأكيد طلبك</h2>
+      <p>سنتصل بك قريباً لتأكيد الطلب</p>
+    </div>
+
+    <!-- SUMMARY -->
+    <div class="summary">
+
+      <div class="row">
+        <div class="label">
+          <i class="fa-solid fa-box"></i>
+          المنتج
+        </div>
+        <div class="value" id="m_type">—</div>
+      </div>
+
+      <div class="row">
+        <div class="label">
+          <i class="fa-solid fa-layer-group"></i>
+          الكمية
+        </div>
+        <div class="value" id="m_qty">—</div>
+      </div>
+
+      <div class="row">
+        <div class="label">
+          <i class="fa-solid fa-location-dot"></i>
+          العنوان
+        </div>
+        <div class="value" id="m_address">—</div>
+      </div>
+
+      <div class="row total">
+        <div class="label">
+          <i class="fa-solid fa-money-bill-wave"></i>
+          السعر الإجمالي
+        </div>
+        <div class="value" id="m_price">—</div>
+      </div>
+
+    </div>
+
+    <!-- SOCIAL -->
+    <div class="social-box">
+      <p>تابعونا على مواقع التواصل</p>
+
+      <div class="socials">
+        <div class="socials">
+
+  <!-- Instagram -->
+  <a href="instagram://user?username=user._.abdo"
+     onclick="setTimeout(()=>{window.location='https://www.instagram.com/user._.abdo?igsh=aW03ZHZpcm4zY202'},300)"
+     class="social instagram">
+    <i class="fa-brands fa-instagram"></i>
+  </a>
+
+  <!-- Facebook -->
+  <a href="fb://profile/100013504574454"
+     onclick="setTimeout(()=>{window.location='https://www.facebook.com/profile.php?id=100013504574454&mibextid=rS40aB7S9Ucbxw6v'},300)"
+     class="social facebook">
+    <i class="fa-brands fa-facebook-f"></i>
+  </a>
+
+  <!-- TikTok -->
+  <a href="tiktok://user?username=user._abdou"
+     onclick="setTimeout(()=>{window.location='https://www.tiktok.com/@user._.abdou?_r=1&_t=ZS-93VaB3coY5J'},300)"
+     class="social tiktok">
+    <i class="fa-brands fa-tiktok"></i>
+  </a>
+
+</div>
+       
+        
+        
+      </div>
+    </div>
+
+    <!-- BUTTON -->
+
+    <button onclick="closeSummary()">اطلبي مجدداً</button>
+  </div>
+</div>
+<canvas id="confetti-canvas"></canvas>
+<script>
+function openSummary(){
+
+  // مثال البيانات (بدلهم بمتغيراتك)
+  const type = currentType; // قلب / فراشة / قمر
+  const qty = document.getElementById("qtyValue").innerText;
+  const price = document.getElementById("newPrice").innerText;
+
+  let address = "";
+  if(document.getElementById("deliveryCheck")?.checked){
+    address =
+      document.getElementById("wilaya").value +
+      " - " +
+      document.getElementById("commune").value;
+  }else{
+    address = document.getElementById("residence")?.value || "—";
+  }
+
+  // نعمر الملخص
+  document.getElementById("m_type").innerText = type;
+  document.getElementById("m_qty").innerText = qty;
+  document.getElementById("m_price").innerText = price;
+  document.getElementById("m_address").innerText = address;
+
+  // نفتح البلاكة
+  document.getElementById("orderModal").classList.remove("hidden");
+}
+
+function closeSummary(){
+  document.getElementById("orderModal").classList.add("hidden");
+}
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+<button class="order-btn" onclick="openSummary()">
+    <i data-lucide="shopping-cart"></i>
+  اطلبي الآن
+</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script>
+const confettiCanvas = document.getElementById("confetti-canvas");
+const ctx = confettiCanvas.getContext("2d");
+
+confettiCanvas.width = window.innerWidth;
+confettiCanvas.height = window.innerHeight;
+
+let confettis = [];
+
+function random(min, max){
+  return Math.random() * (max - min) + min;
+}
+
+function createConfetti(){
+  for(let i = 0; i < 120; i++){
+    confettis.push({
+      x: random(0, confettiCanvas.width),
+      y: random(-20, confettiCanvas.height),
+      r: random(4, 7),
+      d: random(2, 6),
+      color:` hsl(${random(0,360)}, 90%, 60%)`,
+      tilt: random(-10,10)
+    });
+  }
+}
+
+function drawConfetti(){
+  ctx.clearRect(0,0,confettiCanvas.width, confettiCanvas.height);
+
+  confettis.forEach((c, i)=>{
+    ctx.beginPath();
+    ctx.fillStyle = c.color;
+    ctx.arc(c.x, c.y, c.r, 0, Math.PI*2);
+    ctx.fill();
+
+    c.y += c.d;
+    c.x += Math.sin(c.tilt);
+
+    if(c.y > confettiCanvas.height){
+      confettis.splice(i,1);
+    }
+  });
+
+  if(confettis.length > 0){
+    requestAnimationFrame(drawConfetti);
+  }
+}
+
+function launchConfetti(){
+  createConfetti();
+  drawConfetti();
+
+  setTimeout(()=>{
+    ctx.clearRect(0,0,confettiCanvas.width, confettiCanvas.height);
+    confettis = [];
+  }, 2500);
+}
+</script>
+</body>
+
+
+
+
+
+
+
+
+
+</html>
